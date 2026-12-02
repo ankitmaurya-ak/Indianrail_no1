@@ -1,0 +1,125 @@
+/* RailEase - Indian Railway Reservation Portal Styling */
+:root {
+    --navy-blue: #0b1a30;
+    --navy-dark: #071120;
+    --navy-light: #152848;
+    --rail-orange: #fb641b;
+    --rail-yellow: #ff9f00;
+    --rail-blue: #2874f0;
+    --bg-light: #f1f3f6;
+    --text-main: #1f2937;
+    --success-green: #22c55e;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+footer {
+    margin-top: auto;
+}
+
+/* Color Helpers */
+.bg-navy { background-color: var(--navy-blue) !important; }
+.bg-navy-dark { background-color: var(--navy-dark) !important; }
+.text-orange { color: var(--rail-orange) !important; }
+.bg-gradient-orange { background: linear-gradient(135deg, #fb641b 0%, #ff8c00 100%); }
+.text-xs { font-size: 0.75rem; }
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, rgba(7, 17, 32, 0.95), rgba(15, 32, 60, 0.88)), url('https://images.unsplash.com/photo-1532105956626-9569c03602f6?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    padding: 70px 0 90px;
+    position: relative;
+    color: white;
+}
+
+.search-box-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    padding: 28px;
+    margin-top: -50px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Train Cards */
+.train-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    transition: all 0.25s ease-in-out;
+}
+.train-card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    border-color: #cbd5e1;
+}
+
+.class-badge {
+    cursor: pointer;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 12px;
+    text-align: center;
+    transition: all 0.2s ease;
+    background: #f8fafc;
+}
+.class-badge:hover, .class-badge.selected {
+    border-color: var(--rail-orange);
+    background: #fff7ed;
+}
+
+/* Ticket Design */
+.ticket-container {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    border: 2px dashed #cbd5e1;
+}
+
+.ticket-header {
+    background: linear-gradient(135deg, #0b1a30 0%, #1e3a5f 100%);
+    color: white;
+    padding: 20px 30px;
+}
+
+/* QR Code Box */
+.qr-payment-box {
+    background: #f8fafc;
+    border: 2px dashed #f59e0b;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Admin Dashboard Specific */
+.admin-sidebar {
+    background: var(--navy-dark);
+    min-height: 100vh;
+    color: #94a3b8;
+}
+.admin-sidebar a {
+    color: #94a3b8;
+    text-decoration: none;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+.admin-sidebar a:hover, .admin-sidebar a.active {
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.hover-white:hover {
+    color: #ffffff !important;
+}

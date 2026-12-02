@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RailEase - Next-Gen Indian Railway Reservation Portal</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter & Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- html2pdf.js for 1-Click High Quality Ticket PDF Download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        :root {
+            --rail-navy: #071739;
+            --rail-deep: #0b1f48;
+            --rail-orange: #ff5722;
+            --rail-amber: #ff9800;
+            --rail-blue: #1e88e5;
+            --rail-teal: #00b4d8;
+            --rail-bg: #f4f7fb;
+            --card-shadow: 0 10px 30px -5px rgba(7, 23, 57, 0.08), 0 4px 6px -2px rgba(7, 23, 57, 0.04);
+            --card-shadow-hover: 0 20px 40px -8px rgba(7, 23, 57, 0.16);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--rail-bg);
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, h6, .brand-font {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Glassmorphism Navbar */
+        .glass-navbar {
+            background: rgba(7, 23, 57, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .brand-badge {
+            background: linear-gradient(135deg, var(--rail-orange), var(--rail-amber));
+            box-shadow: 0 4px 15px rgba(255, 87, 34, 0.4);
+        }
+
+        .nav-pill-btn {
+            border-radius: 50px;
+            padding: 8px 18px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #cbd5e1;
+            transition: all 0.25s ease;
+        }
+
+        .nav-pill-btn:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-pill-btn.active {
+            background: linear-gradient(135deg, var(--rail-orange), var(--rail-amber));
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(255, 87, 34, 0.35);
+        }
+
+        /* Dynamic Hero Banner */
+        .hero-banner {
+            background: radial-gradient(circle at 80% 20%, rgba(30, 136, 229, 0.25) 0%, transparent 50%),
+                        linear-gradient(135deg, #051329 0%, #0c234b 50%, #112d61 100%);
+            padding: 70px 0 90px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: linear-gradient(to top, var(--rail-bg), transparent);
+        }
+
+        /* Search Float Card */
+        .search-float-card {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(7, 23, 57, 0.2);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            margin-top: -60px;
+            position: relative;
+            z-index: 20;
+            padding: 30px;
+        }
+
+        /* Interactive Train Cards */
+        .train-card {
+            background: #ffffff;
+            border-radius: 18px;
+            border: 1px solid #e2e8f0;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .train-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--card-shadow-hover);
+            border-color: #cbd5e1;
+        }
+
+        .train-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: linear-gradient(to bottom, var(--rail-orange), var(--rail-amber));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .train-card:hover::before {
+            opacity: 1;
+        }
+
+        .class-pill {
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 10px 14px;
+            background: #f8fafc;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+            min-width: 90px;
+        }
+
+        .class-pill:hover, .class-pill.selected {
+            background: #fff7ed;
+            border-color: var(--rail-orange);
+            transform: scale(1.03);
+            box-shadow: 0 4px 12px rgba(255, 87, 34, 0.15);
+        }
+
+        /* Official E-Ticket ERS Styling */
+        .ers-ticket-container {
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+            border: 2px dashed #94a3b8;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .ers-ticket-header {
+            background: linear-gradient(135deg, #071739 0%, #152d5a 100%);
+            color: #ffffff;
+            padding: 24px 30px;
+        }
+
+        /* QR Payment Box */
+        .qr-card-box {
+            background: #fafafa;
+            border: 2px dashed var(--rail-amber);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .watermark-irctc {
+            position: absolute;
+            right: 5%;
+            top: 35%;
+            font-size: 110px;
+            color: rgba(7, 23, 57, 0.03);
+            font-weight: 900;
+            transform: rotate(-25deg);
+            pointer-events: none;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark glass-navbar sticky-top py-2.5 shadow-sm">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2.5" href="#" onclick="showSection('search')">
+            <div class="brand-badge text-white p-2.5 rounded-3 d-flex align-items-center justify-content-center">
+                <i class="fa-solid fa-train-subway fa-lg"></i>
+            </div>
+            <div>
+                <span class="fw-extrabold fs-4 text-white tracking-tight">Rail<span style="color: var(--rail-orange);">Ease</span></span>
+                <span class="badge bg-warning text-dark text-xs px-2 py-0.5 rounded-pill ms-1 fw-bold">NEXT-GEN IRCTC</span>
+            </div>
+        </a>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+            <div class="d-flex align-items-center gap-2 ms-auto flex-wrap my-2 my-lg-0">
+                <button class="nav-pill-btn active" id="btn-search" onclick="showSection('search')">
+                    <i class="fa-solid fa-magnifying-glass me-1"></i> Book Trains
+                </button>
+                <button class="nav-pill-btn" id="btn-pnr" onclick="showSection('pnr')">
+                    <i class="fa-solid fa-ticket me-1"></i> PNR Enquiry
+                </button>
+                <button class="nav-pill-btn" id="btn-bookings" onclick="showSection('bookings')">
+                    <i class="fa-solid fa-clock-rotate-left me-1"></i> My Bookings & E-Tickets
+                </button>
+                <button class="nav-pill-btn" id="btn-support" onclick="showSection('support')">
+                    <i class="fa-solid fa-headset me-1 text-danger"></i> RailMadad Support
+                </button>
+                <button class="nav-pill-btn btn btn-outline-warning text-warning border-warning" id="btn-admin" onclick="showSection('admin')">
+                    <i class="fa-solid fa-user-shield me-1"></i> Railway Admin
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<div class="hero-banner text-center text-white">
+    <div class="container py-4">
+        <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill bg-white bg-opacity-10 border border-white border-opacity-10 mb-3 shadow-sm">
+            <span class="badge bg-warning text-dark rounded-pill fw-bold">NEW</span>
+            <span class="small fw-semibold text-light">Official Electronic Reservation Slip & PDF Download Active</span>
+        </div>
+        <h1 class="display-5 fw-extrabold tracking-tight mb-2">Book Indian Railway Express Tickets</h1>
+        <p class="lead text-light opacity-90 max-w-xl mx-auto small mb-4">
+            Instant Dynamic UPI QR Payments • Guaranteed PNR Confirmation • Download PDF E-Tickets • 24x7 RailMadad Grievance
+        </p>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <!-- SECTION 1: SEARCH & BOOKING -->
+    <div id="section-search">
+        <div class="search-float-card mb-5">
+            <div class="row g-3 align-items-end">
+                <div class="col-lg-3 col-md-6">
+                    <label class="form-label small fw-bold text-muted"><i class="fa-solid fa-location-dot text-danger me-1"></i> FROM STATION</label>
+                    <select id="search-from" class="form-select form-select-lg fw-semibold fs-6 py-2.5 rounded-3"></select>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <label class="form-label small fw-bold text-muted"><i class="fa-solid fa-flag-checkered text-success me-1"></i> TO STATION</label>
+                    <select id="search-to" class="form-select form-select-lg fw-semibold fs-6 py-2.5 rounded-3"></select>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <label class="form-label small fw-bold text-muted"><i class="fa-regular fa-calendar-days text-primary me-1"></i> JOURNEY DATE</label>
+                    <input type="date" id="search-date" class="form-control form-control-lg fw-semibold fs-6 py-2.5 rounded-3" value="2026-11-29">
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <button class="btn btn-warning btn-lg w-100 fw-bold py-2.5 rounded-3 shadow text-dark" onclick="filterTrains()">
+                        <i class="fa-solid fa-bolt me-1"></i> Find Express Trains
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h3 class="fw-bold mb-0 text-dark"><i class="fa-solid fa-train text-primary me-2"></i> Available Trains On Route</h3>
+                <span class="text-muted small">Real-time dynamic seat inventory & immediate coach booking</span>
+            </div>
+            <span class="badge bg-dark px-3 py-2 rounded-pill text-warning fs-6" id="trains-count-badge">5 Trains</span>
+        </div>
+
+        <div class="row g-4" id="trains-list"></div>
+    </div>
+
+    <!-- SECTION 2: PNR ENQUIRY -->
+    <div id="section-pnr" style="display: none;">
+        <div class="card card-custom p-4 p-md-5 max-w-2xl mx-auto mb-4 bg-white shadow-lg">
+            <div class="text-center mb-4">
+                <div class="d-inline-block bg-warning text-dark p-3 rounded-circle mb-2 shadow">
+                    <i class="fa-solid fa-magnifying-glass-chart fa-2x"></i>
+                </div>
+                <h3 class="fw-bold text-dark">Live 10-Digit PNR Status Tracker</h3>
+                <p class="text-muted small">Enter passenger PNR number to check confirmed berths, coach numbers & running status</p>
+            </div>
+            <div class="input-group input-group-lg shadow-sm mb-3">
+                <span class="input-group-text bg-light"><i class="fa-solid fa-ticket text-orange"></i></span>
+                <input type="text" id="pnr-input" class="form-control font-monospace fw-bold text-uppercase" placeholder="Enter 10-Digit PNR (e.g. 2458910482)" maxlength="10">
+                <button class="btn btn-warning fw-bold px-4" onclick="lookupPNR()">
+                    <i class="fa-solid fa-bolt me-1"></i> Track PNR
+                </button>
+            </div>
+            <div id="pnr-result"></div>
+        </div>
+    </div>
+
+    <!-- SECTION 3: MY BOOKINGS & E-TICKET DOWNLOAD -->
+    <div id="section-bookings" style="display: none;">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+            <div>
+                <h3 class="fw-bold text-dark mb-1"><i class="fa-solid fa-clock-rotate-left text-warning me-2"></i> My Passenger Bookings</h3>
+                <p class="text-muted small mb-0">View all reservation slips, instant 1-Click PDF ticket downloads & refund management</p>
+            </div>
+            <span class="badge bg-dark px-3 py-2 rounded-pill text-warning fs-6" id="bookings-count">0 Bookings</span>
+        </div>
+        <div id="my-bookings-list" class="row g-4"></div>
+    </div>
+
+    <!-- SECTION 4: RAILMADAD SUPPORT -->
+    <div id="section-support" style="display: none;">
+        <div class="card card-custom p-4 p-md-5 bg-white shadow-lg mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                <div>
+                    <h3 class="fw-bold mb-1 text-danger"><i class="fa-solid fa-headset me-2"></i> RailMadad 24x7 Grievance Portal</h3>
+                    <p class="text-muted small mb-0">Official passenger assistance: Medical emergency, coach cleanliness & refund queries</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <span class="badge bg-danger fs-6 px-3 py-2"><i class="fa-solid fa-phone me-1"></i> Emergency: 139</span>
+                    <span class="badge bg-secondary fs-6 px-3 py-2"><i class="fa-solid fa-shield-halved me-1"></i> RPF: 182</span>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="border rounded-4 p-4 bg-light shadow-sm">
+                        <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-pen-to-square text-orange me-2"></i> Register New Complaint</h5>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Complaint Category</label>
+                            <select id="sup-cat" class="form-select py-2">
+                                <option value="MEDICAL_EMERGENCY">🚨 Medical Emergency / Doctor Onboard</option>
+                                <option value="COACH_CLEANLINESS">🧹 Coach Housekeeping & Bedroll</option>
+                                <option value="TICKET_REFUND">💳 UPI Refund & Transaction Help</option>
+                                <option value="FOOD_CATERING">🍱 Pantry Quality & Catering</option>
+                                <option value="SECURITY">🛡️ Passenger Security & Women Safety</option>
+                                <option value="OTHER">ℹ️ Other Journey Inquiries</option>
+                            </select>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-6">
+                                <label class="form-label small fw-semibold">PNR (Optional)</label>
+                                <input type="text" id="sup-pnr" class="form-control" placeholder="10-digit PNR">
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small fw-semibold">Contact Mobile</label>
+                                <input type="tel" id="sup-phone" class="form-control" value="9876543210" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Passenger Full Name</label>
+                            <input type="text" id="sup-name" class="form-control" value="Ankit Sharma" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Subject</label>
+                            <input type="text" id="sup-subject" class="form-control" placeholder="e.g. Bedroll requested in Coach B1" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label small fw-semibold">Detailed Description</label>
+                            <textarea id="sup-desc" class="form-control" rows="3" placeholder="Describe the incident with berth and station details..."></textarea>
+                        </div>
+                        <button class="btn btn-warning w-100 fw-bold py-2.5 rounded-3 shadow text-dark" onclick="submitSupport()">
+                            <i class="fa-solid fa-headset me-1"></i> Submit to Railway Control Room
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-clock-rotate-left text-primary me-2"></i> Control Room Live Action Log</h5>
+                    <div id="support-tickets-list" class="d-flex flex-column gap-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 5: RAILWAY ADMIN MASTER CONSOLE -->
+    <div id="section-admin" style="display: none;">
+        <div class="card card-custom p-4 bg-navy text-white mb-4 shadow-lg">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div>
+                    <h3 class="fw-bold mb-1 text-warning"><i class="fa-solid fa-user-shield me-2"></i> Railway Chief Controller Master Panel</h3>
+                    <p class="text-secondary small mb-0">Authorized Administration: Live fleet control, real-time ticket logs & passenger grievance redressal</p>
+                </div>
+                <button class="btn btn-warning fw-bold rounded-pill px-4 text-dark shadow" data-bs-toggle="modal" data-bs-target="#adminAddTrainModal">
+                    <i class="fa-solid fa-plus me-1"></i> Add Express Train
+                </button>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-4">
+                <div class="card card-custom p-4 bg-white shadow-sm border text-center">
+                    <div class="text-muted small fw-bold">SCHEDULED FLEET</div>
+                    <h2 class="fw-extrabold text-navy mt-1 mb-0" id="admin-trains-count">0</h2>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-custom p-4 bg-white shadow-sm border text-center">
+                    <div class="text-muted small fw-bold">TOTAL RESERVATIONS</div>
+                    <h2 class="fw-extrabold text-navy mt-1 mb-0" id="admin-bookings-count">0</h2>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-custom p-4 bg-white shadow-sm border text-center">
+                    <div class="text-muted small fw-bold">TOTAL UPI REVENUE</div>
+                    <h2 class="fw-extrabold text-success mt-1 mb-0" id="admin-revenue-count">₹0.00</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-custom p-4 bg-white shadow-sm border mb-4">
+            <h5 class="fw-bold mb-3"><i class="fa-solid fa-receipt text-warning me-2"></i> Live Passenger Bookings Audit Log</h5>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr><th>PNR</th><th>Passenger</th><th>Train</th><th>Class</th><th>Date</th><th>Fare</th><th>Status</th></tr>
+                    </thead>
+                    <tbody id="admin-bookings-table"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Dynamic Booking & UPI Payment -->
+<div class="modal fade" id="bookingModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow-2xl overflow-hidden">
+            <div class="modal-header bg-navy text-white py-3 px-4">
+                <div>
+                    <span class="badge bg-warning text-dark text-xs fw-bold">INSTANT RESERVATION</span>
+                    <h5 class="modal-title fw-bold mb-0 text-white" id="bmodal-title">Book Express Train</h5>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4 p-md-5">
+                <div class="row g-4">
+                    <div class="col-md-6 border-end">
+                        <h6 class="fw-bold mb-3 text-dark"><i class="fa-solid fa-id-card text-primary me-2"></i> Passenger & Contact Details</h6>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Passenger Full Name (Govt ID)</label>
+                            <input type="text" id="bm-pname" class="form-control" value="Ankit Sharma" required>
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label class="form-label small fw-semibold">Age</label>
+                                <input type="number" id="bm-page" class="form-control" value="22" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small fw-semibold">Gender</label>
+                                <select id="bm-pgender" class="form-select">
+                                    <option value="M">Male</option>
+                                    <option value="F">Female</option>
+                                    <option value="O">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Email & Mobile -->
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold"><i class="fa-regular fa-envelope text-primary me-1"></i> Email ID (Ticket Confirmation Mail)</label>
+                            <input type="email" id="bm-pemail" class="form-control" value="ankit@example.com" placeholder="ankit@example.com" required>
+                            <div class="text-xs text-success mt-1"><i class="fa-solid fa-check-circle"></i> Official E-Ticket dispatch guaranteed</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold"><i class="fa-solid fa-mobile-screen text-primary me-1"></i> Mobile Number (SMS Alert)</label>
+                            <input type="tel" id="bm-pphone" class="form-control" value="9876543210" placeholder="10-digit mobile" required>
+                        </div>
+
+                        <!-- Discount Coupon -->
+                        <div class="mb-2">
+                            <label class="form-label small fw-semibold">Discount Coupon</label>
+                            <div class="input-group">
+                                <input type="text" id="bm-coupon" class="form-control text-uppercase font-monospace" placeholder="e.g. RAIL10">
+                                <button class="btn btn-outline-dark" onclick="applyCoupon()">Apply</button>
+                            </div>
+                            <div class="text-xs text-muted mt-1">Available: <code>RAIL10</code> (10% OFF), <code>FESTIVE20</code> (20% OFF)</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 text-center d-flex flex-column justify-content-between">
+                        <div>
+                            <span class="badge bg-warning text-dark fw-bold mb-2">SCAN & PAY WITH ANY UPI APP</span>
+                            <h6 class="fw-bold text-dark">Instant Dynamic UPI QR Code</h6>
+                            <p class="text-muted text-xs mb-3">Google Pay, PhonePe, Paytm, BHIM or Cred</p>
+
+                            <!-- Dynamic QR Box -->
+                            <div class="qr-card-box d-inline-block mb-2 shadow-sm">
+                                <img id="bm-qr" src="" style="width: 175px; height: 175px;" alt="UPI QR Code" class="img-fluid rounded">
+                            </div>
+                            <div class="fw-bold text-navy fs-5 mt-1">Payable Fare: <span class="text-orange" id="bm-fare">₹0.00</span></div>
+                            <div class="text-xs text-muted">Zero Convenience Fee • Instant PNR Generation</div>
+                        </div>
+
+                        <div class="mt-3">
+                            <button class="btn btn-warning w-100 py-3 fw-bold shadow text-dark rounded-3" onclick="confirmBooking()">
+                                <i class="fa-solid fa-qrcode me-1"></i> Confirm & Auto-Book Ticket
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Admin Add Train -->
+<div class="modal fade" id="adminAddTrainModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content rounded-4 border-0">
+            <div class="modal-header bg-navy text-white">
+                <h5 class="modal-title fw-bold"><i class="fa-solid fa-train text-warning me-2"></i> Add Train to Schedule</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Train Number</label>
+                    <input type="text" id="at-num" class="form-control" placeholder="e.g. 12953">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Train Name</label>
+                    <input type="text" id="at-name" class="form-control" placeholder="e.g. August Kranti Tejas Rajdhani">
+                </div>
+                <div class="row g-2 mb-3">
+                    <div class="col-6">
+                        <label class="form-label small fw-semibold">Origin</label>
+                        <select id="at-src" class="form-select"></select>
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small fw-semibold">Destination</label>
+                        <select id="at-dest" class="form-select"></select>
+                    </div>
+                </div>
+                <div class="row g-2 mb-3">
+                    <div class="col-6">
+                        <label class="form-label small fw-semibold">Departure Time</label>
+                        <input type="time" id="at-dep" class="form-control" value="17:00">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small fw-semibold">Arrival Time</label>
+                        <input type="time" id="at-arr" class="form-control" value="10:00">
+                    </div>
+                </div>
+                <div class="row g-2">
+                    <div class="col-6">
+                        <label class="form-label small fw-semibold">SL Fare (₹)</label>
+                        <input type="number" id="at-fsl" class="form-control" value="480">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small fw-semibold">3A Fare (₹)</label>
+                        <input type="number" id="at-f3a" class="form-control" value="1350">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer bg-light">
+                <button class="btn btn-warning fw-bold w-100 rounded-3 text-dark" onclick="submitNewTrain()">Save & Deploy Train</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+let state = { stations: [], trains: [], bookings: [], tickets: [] };
+let activeBooking = null;
+
+async function loadData() {
+    try {
+        const res = await fetch('/api/init');
+        state = await res.json();
+        populateDropdowns();
+        renderTrains(state.trains);
+        renderBookings();
+        renderTickets();
+        renderAdmin();
+    } catch (e) {
+        console.error("Failed to load initial data", e);
+    }
+}
+
+function populateDropdowns() {
+    const sf = document.getElementById('search-from');
+    const st = document.getElementById('search-to');
+    const as = document.getElementById('at-src');
+    const ad = document.getElementById('at-dest');
+    
+    let html = '';
+    state.stations.forEach(s => {
+        html += `<option value="${s.id}">${s.city} (${s.station_code}) - ${s.station_name}</option>`;
+    });
+    sf.innerHTML = html;
+    st.innerHTML = html;
+    as.innerHTML = html;
+    ad.innerHTML = html;
+    if (state.stations.length > 1) st.selectedIndex = 1;
+}
+
+function renderTrains(trains) {
+    const cont = document.getElementById('trains-list');
+    document.getElementById('trains-count-badge').innerText = `${trains.length} Trains Found`;
+
+    if (!trains.length) {
+        cont.innerHTML = `
+            <div class="col-12 text-center py-5">
+                <div class="bg-white p-5 rounded-4 shadow-sm">
+                    <i class="fa-solid fa-train-subway fa-3x text-muted mb-3"></i>
+                    <h5 class="fw-bold text-dark">No Trains Found On This Route</h5>
+                    <p class="text-muted small">Try searching from New Delhi (NDLS) to Kanpur, Howrah, Mumbai or Varanasi.</p>
+                    <button class="btn btn-outline-primary rounded-pill px-4" onclick="renderTrains(state.trains)">View All Popular Trains</button>
+                </div>
+            </div>
+        `;
+        return;
+    }
+
+    cont.innerHTML = trains.map(t => `
+        <div class="col-12">
+            <div class="train-card p-4">
+                <div class="row align-items-center g-3">
+                    <div class="col-lg-4">
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <span class="badge bg-warning text-dark fw-bold px-2.5 py-1">#${t.train_number}</span>
+                            <h5 class="fw-bold mb-0 text-dark">${t.train_name}</h5>
+                        </div>
+                        <div class="text-muted small">Runs Everyday • Superfast Express • Pantry Car Available</div>
+                    </div>
+
+                    <div class="col-lg-4 text-center">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="fw-extrabold fs-4 text-dark">${t.dep_time}</div>
+                                <div class="small fw-bold text-primary">${t.from_code}</div>
+                                <div class="text-xs text-muted">${t.from_name}</div>
+                            </div>
+                            <div class="px-3">
+                                <span class="badge bg-light text-muted border text-xs">Express</span>
+                                <div class="border-top border-2 border-warning my-1" style="width: 70px;"></div>
+                                <i class="fa-solid fa-train-tram text-orange"></i>
+                            </div>
+                            <div>
+                                <div class="fw-extrabold fs-4 text-dark">${t.arr_time}</div>
+                                <div class="small fw-bold text-primary">${t.to_code}</div>
+                                <div class="text-xs text-muted">${t.to_name}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+                            ${t.fare_sl > 0 ? `
+                                <div class="class-pill" onclick="openBookModal('${t.train_number}', 'SL', ${t.fare_sl})">
+                                    <div class="fw-bold small text-dark">Sleeper</div>
+                                    <div class="text-success text-xs fw-bold">AVL 120</div>
+                                    <div class="fw-bold text-orange">₹${t.fare_sl}</div>
+                                </div>
+                            ` : ''}
+                            <div class="class-pill" onclick="openBookModal('${t.train_number}', '3A', ${t.fare_3a})">
+                                <div class="fw-bold small text-dark">AC 3 Tier</div>
+                                <div class="text-success text-xs fw-bold">AVL 64</div>
+                                <div class="fw-bold text-orange">₹${t.fare_3a}</div>
+                            </div>
+                            <div class="class-pill" onclick="openBookModal('${t.train_number}', '2A', ${t.fare_2a})">
+                                <div class="fw-bold small text-dark">AC 2 Tier</div>
+                                <div class="text-success text-xs fw-bold">AVL 48</div>
+                                <div class="fw-bold text-orange">₹${t.fare_2a}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function filterTrains() {
+    const src = parseInt(document.getElementById('search-from').value);
+    const dest = parseInt(document.getElementById('search-to').value);
+    const filtered = state.trains.filter(t => t.source_id === src && t.dest_id === dest);
+    renderTrains(filtered.length ? filtered : state.trains);
+}
+
+function openBookModal(tnum, tclass, fare) {
+    const train = state.trains.find(t => t.train_number === tnum);
+    activeBooking = {
+        train_number: tnum,
+        train_name: train.train_name,
+        travel_class: tclass,
+        base_fare: fare,
+        final_fare: fare,
+        journey_date: document.getElementById('search-date').value
+    };
+
+    document.getElementById('bmodal-title').innerText = `#${tnum} ${train.train_name} (${tclass})`;
+    updateFareDisplay();
+    new bootstrap.Modal(document.getElementById('bookingModal')).show();
+}
+
+function updateFareDisplay() {
+    document.getElementById('bm-fare').innerText = `₹${activeBooking.final_fare.toFixed(2)}`;
+    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa=irctc.railease@icici%26pn=RailEase%26am=${activeBooking.final_fare}%26cu=INR`;
+    document.getElementById('bm-qr').src = qrUrl;
+}
+
+function applyCoupon() {
+    const c = document.getElementById('bm-coupon').value.trim().toUpperCase();
+    if (c === 'RAIL10') {
+        activeBooking.final_fare = activeBooking.base_fare * 0.9;
+        alert("🎉 Coupon RAIL10 applied: 10% Discount subtracted!");
+    } else if (c === 'FESTIVE20') {
+        activeBooking.final_fare = activeBooking.base_fare * 0.8;
+        alert("🎉 Coupon FESTIVE20 applied: 20% Discount subtracted!");
+    } else {
+        alert("Invalid coupon code. Try RAIL10 or FESTIVE20");
+    }
+    updateFareDisplay();
+}
+
+async function confirmBooking() {
+    const name = document.getElementById('bm-pname').value.trim();
+    const age = document.getElementById('bm-page').value.trim();
+    const gender = document.getElementById('bm-pgender').value;
+    const email = document.getElementById('bm-pemail').value.trim();
+    const phone = document.getElementById('bm-pphone').value.trim();
+
+    if (!name || !email || !phone) {
+        alert("Please enter Name, Email ID and Mobile Number to receive Railway Ticket.");
+        return;
+    }
+
+    const payload = {
+        ...activeBooking,
+        user_name: name,
+        user_email: email,
+        user_phone: phone,
+        passengers: [{ name, age, gender }]
+    };
+
+    const res = await fetch('/api/book', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (data.success) {
+        bootstrap.Modal.getInstance(document.getElementById('bookingModal')).hide();
+        alert(`🎉 BOOKING CONFIRMED!\n\nPNR: ${data.pnr}\n\n📧 Official Confirmation has been sent to: ${data.email}\n\nYou can now download your Official PDF Ticket with 1-Click!`);
+        loadData();
+        showSection('bookings');
+    }
+}
+
+/* 1-Click High-Quality Official PDF E-Ticket Generator */
+function downloadTicketPDF(ticketId) {
+    const element = document.getElementById(`ticket-element-${ticketId}`);
+    const pnr = element.getAttribute('data-pnr') || 'RAIL-TICKET';
+
+    const opt = {
+        margin:       [10, 10, 10, 10],
+        filename:     `RailEase_Ticket_${pnr}.pdf`,
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2, useCORS: true, logging: false },
+        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    };
+
+    // Show temporary progress indicator
+    const btn = event.currentTarget;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin me-1"></i> Generating PDF...`;
+    btn.disabled = true;
+
+    html2pdf().set(opt).from(element).save().then(() => {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+    });
+}
+
+function renderBookings() {
+    document.getElementById('bookings-count').innerText = `${state.bookings.length} Bookings`;
+    const cont = document.getElementById('my-bookings-list');
+
+    if (!state.bookings.length) {
+        cont.innerHTML = `
+            <div class="col-12 text-center py-5">
+                <div class="bg-white p-5 rounded-4 shadow-sm">
+                    <i class="fa-solid fa-ticket fa-3x text-muted mb-3"></i>
+                    <h5 class="fw-bold">No Bookings Yet</h5>
+                    <p class="text-muted small">You haven't reserved any train journeys yet.</p>
+                    <button class="btn btn-warning fw-bold px-4 rounded-pill" onclick="showSection('search')">Book Train Now</button>
+                </div>
+            </div>
+        `;
+        return;
+    }
+
+    cont.innerHTML = state.bookings.map(b => {
+        const pass = JSON.parse(b.passengers_json || '[]');
+        return `
+        <div class="col-12">
+            <!-- Full Official E-Ticket Structure -->
+            <div class="ers-ticket-container" id="ticket-element-${b.id}" data-pnr="${b.pnr_number}">
+                <div class="watermark-irctc">IRCTC</div>
+                
+                <!-- Ticket Header -->
+                <div class="ers-ticket-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="brand-badge p-2.5 rounded-3 text-white">
+                            <i class="fa-solid fa-train-subway fa-2x"></i>
+                        </div>
+                        <div>
+                            <h3 class="fw-extrabold mb-0 text-white tracking-tight">Rail<span style="color: var(--rail-orange);">Ease</span></h3>
+                            <div class="text-xs text-warning tracking-wider fw-bold text-uppercase">INDIAN RAILWAYS ELECTRONIC RESERVATION SLIP (ERS)</div>
+                        </div>
+                    </div>
+                    <div class="text-md-end">
+                        <div class="text-secondary small fw-semibold">PNR NUMBER</div>
+                        <div class="fs-4 fw-extrabold text-warning font-monospace">${b.pnr_number}</div>
+                    </div>
+                </div>
+
+                <div class="p-4 p-md-5">
+                    <!-- Key Trip Grid -->
+                    <div class="row g-3 border-bottom pb-4 mb-4">
+                        <div class="col-md-3">
+                            <span class="text-muted small">Train Number & Name</span>
+                            <div class="fw-bold text-dark fs-5">#${b.train_number}</div>
+                            <div class="text-primary fw-semibold small">${b.train_name}</div>
+                        </div>
+                        <div class="col-md-3">
+                            <span class="text-muted small">Travel Class & Date</span>
+                            <div class="fw-bold text-dark fs-5">${b.travel_class} | ${b.journey_date}</div>
+                            <span class="badge ${b.status === 'CONFIRMED' ? 'bg-success' : 'bg-danger'} px-2 py-1 mt-1">STATUS: ${b.status}</span>
+                        </div>
+                        <div class="col-md-3">
+                            <span class="text-muted small">Passenger Details</span>
+                            <div class="fw-bold text-dark fs-6">${b.user_name}</div>
+                            <div class="text-muted text-xs">${b.user_email || 'Verified Passenger'} • ${b.user_phone || ''}</div>
+                        </div>
+                        <div class="col-md-3 text-md-end">
+                            <span class="text-muted small">Total Fare Paid</span>
+                            <div class="fw-extrabold fs-4 text-orange">₹${b.final_fare.toFixed(2)}</div>
+                            <span class="badge bg-success-subtle text-success border border-success-subtle">Payment Verified (UPI)</span>
+                        </div>
+                    </div>
+
+                    <!-- Passenger & Seat Table -->
+                    <h6 class="fw-bold text-dark mb-2"><i class="fa-solid fa-users text-primary me-2"></i> Passenger Berth & Coach Allocation</h6>
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered align-middle">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Passenger Name</th>
+                                    <th>Age / Gender</th>
+                                    <th>Booking Status</th>
+                                    <th>Coach</th>
+                                    <th>Allocated Berth</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${pass.map((p, idx) => `
+                                    <tr>
+                                        <td class="fw-bold">${idx + 1}</td>
+                                        <td class="fw-bold text-dark">${p.name}</td>
+                                        <td>${p.age} Yrs / ${p.gender}</td>
+                                        <td><span class="badge bg-success">CNF</span></td>
+                                        <td class="fw-bold text-primary">${p.coach}</td>
+                                        <td class="fw-bold text-success">${p.berth}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Footer Action Bar (Excluded during printing if needed) -->
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2 border-top">
+                        <div class="small text-muted">
+                            <i class="fa-solid fa-shield-halved text-success me-1"></i> Valid Indian Railways Reservation Slip. Carry valid Govt Photo ID.
+                        </div>
+                        <div class="d-flex gap-2" data-html2canvas-ignore="true">
+                            <button class="btn btn-navy text-white rounded-pill px-4 fw-bold shadow-sm" onclick="downloadTicketPDF(${b.id})">
+                                <i class="fa-solid fa-file-pdf text-danger me-1"></i> Download PDF E-Ticket
+                            </button>
+                            ${b.status === 'CONFIRMED' ? `
+                                <button class="btn btn-outline-danger rounded-pill px-3 fw-semibold" onclick="cancelBooking(${b.id})">
+                                    Cancel Ticket (Refund ₹${(b.final_fare - 120).toFixed(2)})
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        `;
+    }).join('');
+}
+
+async function cancelBooking(id) {
+    if (!confirm("Are you sure you want to cancel this ticket? Standard refund will be processed immediately.")) return;
+    await fetch('/api/cancel', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id })
+    });
+    alert("Ticket cancelled successfully! Refund initiated to original UPI account.");
+    loadData();
+}
+
+async function lookupPNR() {
+    const pnr = document.getElementById('pnr-input').value.trim();
+    if (!pnr) {
+        alert("Please enter a valid 10-digit PNR number.");
+        return;
+    }
+    const res = await fetch(`/api/pnr?pnr=${pnr}`);
+    const data = await res.json();
+    const cont = document.getElementById('pnr-result');
+    if (data.success) {
+        const b = data.booking;
+        cont.innerHTML = `
+            <div class="alert alert-success p-4 rounded-4 mt-3 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0 text-dark">PNR: ${b.pnr_number}</h5>
+                    <span class="badge ${b.status === 'CONFIRMED' ? 'bg-success' : 'bg-danger'} fs-6 px-3 py-1.5 rounded-pill">${b.status}</span>
+                </div>
+                <div class="row g-2 mb-3">
+                    <div class="col-md-6">Train: <strong>#${b.train_number} - ${b.train_name}</strong></div>
+                    <div class="col-md-6 text-md-end">Date: <strong>${b.journey_date}</strong> | Class: <strong>${b.travel_class}</strong></div>
+                </div>
+                <hr>
+                <h6 class="fw-bold mb-2">Confirmed Passenger Status:</h6>
+                ${b.passengers.map(p => `
+                    <div class="bg-white p-2.5 rounded-3 border mb-2 fw-semibold">
+                        • ${p.name} (${p.age}y/${p.gender}) — Coach: <span class="text-primary fw-bold">${p.coach}</span> | Berth: <span class="text-success fw-bold">${p.berth}</span>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+    } else {
+        cont.innerHTML = `<div class="alert alert-danger mt-3 rounded-3 shadow-sm">No record found for PNR "${pnr}". Please verify and retry.</div>`;
+    }
+}
+
+async function submitSupport() {
+    const payload = {
+        category: document.getElementById('sup-cat').value,
+        pnr: document.getElementById('sup-pnr').value,
+        phone: document.getElementById('sup-phone').value,
+        name: document.getElementById('sup-name').value,
+        subject: document.getElementById('sup-subject').value,
+        description: document.getElementById('sup-desc').value
+    };
+    const res = await fetch('/api/support', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    });
+    const d = await res.json();
+    alert(`Complaint Registered Successfully!\nYour RailMadad Reference is: ${d.ref}`);
+    loadData();
+}
+
+function renderTickets() {
+    const cont = document.getElementById('support-tickets-list');
+    cont.innerHTML = state.tickets.map(t => `
+        <div class="border rounded-4 p-3 bg-light shadow-sm">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+                <strong class="font-monospace text-primary fs-6">${t.ticket_ref}</strong>
+                <span class="badge ${t.status === 'RESOLVED' ? 'bg-success' : 'bg-warning text-dark'}">${t.status}</span>
+            </div>
+            <div class="fw-bold text-dark">${t.subject}</div>
+            <div class="text-xs text-muted mt-1">${t.description}</div>
+            ${t.admin_reply ? `<div class="text-xs text-success mt-2 p-2 bg-white rounded border"><strong>Control Action:</strong> ${t.admin_reply}</div>` : ''}
+        </div>
+    `).join('');
+}
+
+function renderAdmin() {
+    document.getElementById('admin-trains-count').innerText = state.trains.length;
+    document.getElementById('admin-bookings-count').innerText = state.bookings.length;
+    const rev = state.bookings.filter(b => b.status === 'CONFIRMED').reduce((acc, b) => acc + b.final_fare, 0);
+    document.getElementById('admin-revenue-count').innerText = `₹${rev.toFixed(2)}`;
+
+    const tbody = document.getElementById('admin-bookings-table');
+    tbody.innerHTML = state.bookings.map(b => `
+        <tr>
+            <td class="fw-bold font-monospace text-primary">${b.pnr_number}</td>
+            <td>${b.user_name}</td>
+            <td>#${b.train_number} ${b.train_name}</td>
+            <td><span class="badge bg-secondary">${b.travel_class}</span></td>
+            <td>${b.journey_date}</td>
+            <td class="fw-bold text-success">₹${b.final_fare.toFixed(2)}</td>
+            <td><span class="badge ${b.status === 'CONFIRMED' ? 'bg-success' : 'bg-danger'}">${b.status}</span></td>
+        </tr>
+    `).join('');
+}
+
+async function submitNewTrain() {
+    const payload = {
+        train_number: document.getElementById('at-num').value,
+        train_name: document.getElementById('at-name').value,
+        source_id: document.getElementById('at-src').value,
+        dest_id: document.getElementById('at-dest').value,
+        dep_time: document.getElementById('at-dep').value,
+        arr_time: document.getElementById('at-arr').value,
+        fare_sl: document.getElementById('at-fsl').value,
+        fare_3a: document.getElementById('at-f3a').value
+    };
+    await fetch('/api/add_train', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    });
+    bootstrap.Modal.getInstance(document.getElementById('adminAddTrainModal')).hide();
+    alert("Train added successfully to schedule!");
+    loadData();
+}
+
+function showSection(id) {
+    ['search', 'pnr', 'bookings', 'support', 'admin'].forEach(s => {
+        document.getElementById(`section-${s}`).style.display = (s === id) ? 'block' : 'none';
+        document.getElementById(`btn-${s}`).className = `nav-pill-btn ${(s === id) ? 'active' : ''}`;
+    });
+}
+
+window.onload = loadData;
+</script>
+</body>
+</html>

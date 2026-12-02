@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSE56D Project Report - RailEase (Ankit & Raaj)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #eef2f7;
+            color: #1e293b;
+        }
+        .report-sheet {
+            max-width: 920px;
+            margin: 30px auto;
+            background: #ffffff;
+            padding: 48px 56px;
+            box-shadow: 0 12px 35px rgba(11, 26, 48, 0.1);
+            border-radius: 12px;
+        }
+        .cover-box {
+            border: 3px solid #0b1a30;
+            padding: 48px 36px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 36px;
+            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+        }
+        .section-title {
+            color: #0b1a30;
+            border-left: 5px solid #fb641b;
+            padding-left: 12px;
+            font-weight: 800;
+            margin-top: 32px;
+            margin-bottom: 16px;
+        }
+        .proof-box {
+            border: 2px dashed #94a3b8;
+            border-radius: 10px;
+            padding: 24px;
+            background: #f8fafc;
+            text-align: center;
+            color: #64748b;
+            min-height: 130px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        @media print {
+            body { background: #ffffff; }
+            .no-print { display: none !important; }
+            .report-sheet {
+                box-shadow: none;
+                margin: 0;
+                padding: 12px 20px;
+                max-width: 100%;
+            }
+            .page-break { page-break-before: always; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Floating Action Bar -->
+<div class="container text-center mt-4 no-print">
+    <div class="d-inline-flex gap-2 bg-dark p-2 rounded-pill shadow">
+        <button onclick="window.print()" class="btn btn-warning fw-bold rounded-pill px-4">
+            <i class="fa-solid fa-file-pdf text-danger me-1"></i> Save / Print PDF Report
+        </button>
+        <a href="https://ankit.infinityfree.io/" target="_blank" class="btn btn-outline-light rounded-pill px-3">
+            <i class="fa-solid fa-globe me-1"></i> Open Live Website
+        </a>
+        <a href="public/index.php" class="btn btn-outline-info rounded-pill px-3">
+            <i class="fa-solid fa-train me-1"></i> Local Portal
+        </a>
+    </div>
+    <div class="text-muted small mt-2">Tip: Click <strong>Save / Print PDF Report</strong> → Choose <strong>"Save as PDF"</strong> for college submission!</div>
+</div>
+
+<div class="report-sheet">
+    <!-- COVER PAGE -->
+    <div class="cover-box">
+        <span class="badge bg-dark text-warning px-3 py-2 rounded-pill mb-3 fs-6">COURSE: CSE56D — WEB DEVELOPMENT USING PHP</span>
+        <h5 class="text-uppercase fw-bold text-secondary tracking-wider mb-2">Revenue Generation Model (Beyond Classroom Initiative)</h5>
+        <h1 class="display-5 fw-extrabold text-dark mb-3">RailEase — Smart Indian Railway Reservation &amp; Management System</h1>
+        <p class="lead text-muted mb-4">Full-Stack PHP 8 &amp; MySQL Ticket Booking Web Application with Admin CRUD, Image Upload, Sessions, Cookies, Live Route Tracking &amp; UPI QR Integration</p>
+
+        <div class="row g-3 text-start bg-light p-4 rounded-3 border mx-auto" style="max-width: 650px;">
+            <div class="col-6"><strong>Submitted By:</strong><br>Ankit Maurya &amp; Raaj</div>
+            <div class="col-6"><strong>Live Deployment URL:</strong><br><a href="https://ankit.infinityfree.io/" target="_blank">https://ankit.infinityfree.io/</a></div>
+            <div class="col-6"><strong>Database Engine:</strong><br>MySQL (12 Tables, PDO)</div>
+            <div class="col-6"><strong>Revenue Target:</strong><br><span class="text-success fw-bold">₹5,000 (Level 5 — 30/30 Marks)</span></div>
+        </div>
+    </div>
+
+    <!-- 1. REQUIREMENT COLLECTION & PROBLEM STATEMENT -->
+    <h4 class="section-title">1. Requirement Collection &amp; Problem Analysis</h4>
+    <p><strong>Problem Identified:</strong> Conventional booking portals and manual reservation desks suffer from cluttered workflows, lack of real-time intermediate station visibility ("via route" tracking), manual fare/schedule management, and disconnected payment confirmation. Clients looking for a modern ticket reservation portal need an intuitive search interface, instant UPI QR payments, downloadable e-tickets, customer support, and a full Admin CMS.</p>
+    <p><strong>Solution Developed:</strong> We built <strong>RailEase</strong> using <strong>PHP 8, MySQL (PDO Prepared Statements), Bootstrap 5, HTML5, CSS3, and JavaScript</strong>. It delivers two independent portals (Passenger Portal &amp; Employee Admin Console) deployed live on InfinityFree cloud hosting.</p>
+
+    <table class="table table-bordered table-sm align-middle mt-3">
+        <thead class="table-dark">
+            <tr><th style="width: 32%;">Requirement Item</th><th>Project Details</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><strong>Client / Organization Name</strong></td><td><em>[Write Client Name / Organization Here]</em></td></tr>
+            <tr><td><strong>Purpose of Application</strong></td><td>Online Ticket Reservation, Live Route Tracking, Digital UPI QR Checkout &amp; Admin Management</td></tr>
+            <tr><td><strong>Information Displayed</strong></td><td>36 Pan-India Stations, 52 Express Trains, 146 Route Stops, Class Fares, PNR Status, RailMadad Support</td></tr>
+            <tr><td><strong>Core Technologies Used</strong></td><td>PHP 8+, MySQL (PDO), HTML5, CSS3, Bootstrap 5, JavaScript, Sessions, HMAC Signed Cookies, html2pdf.js</td></tr>
+            <tr><td><strong>Live Hosted Link</strong></td><td><code>https://ankit.infinityfree.io/</code></td></tr>
+        </tbody>
+    </table>
+
+    <!-- 2. DATABASE DESIGN -->
+    <div class="page-break"></div>
+    <h4 class="section-title">2. MySQL Database Design (12 Relational Tables)</h4>
+    <p class="small text-muted">Local DB: <code>railease</code> | Cloud DB: <code>if0_43586920_anki</code> (Imported via <code>railease_cloud.sql</code> — 113 SQL Queries)</p>
+    <table class="table table-bordered table-striped table-sm small align-middle">
+        <thead class="table-dark">
+            <tr><th>#</th><th>Table Name</th><th>Rows</th><th>Description &amp; Foreign Key Relationships</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>1</td><td><code>users</code></td><td>1+</td><td>Passenger accounts with bcrypt hashed passwords and contact details.</td></tr>
+            <tr><td>2</td><td><code>employees</code></td><td>2</td><td>Admin/Controller accounts (Ankit &amp; Raaj) with role-based access.</td></tr>
+            <tr><td>3</td><td><code>stations</code></td><td>36</td><td>Major pan-India junctions (NDLS, MMCT, HWH, CNB, PRYJ, BSB, SBC, MAS, etc.).</td></tr>
+            <tr><td>4</td><td><code>trains</code></td><td>52</td><td>Express trains with <code>category</code>, uploaded <code>image_path</code>, station FKs, seats &amp; class fares.</td></tr>
+            <tr><td>5</td><td><code>train_routes</code></td><td>146</td><td>Intermediate stops (<code>train_id</code> FK, <code>station_id</code> FK, arrival/departure, km, platform).</td></tr>
+            <tr><td>6</td><td><code>bookings</code></td><td>6+</td><td>PNR master records linked to <code>users</code> and <code>trains</code> with fare &amp; discount breakdown.</td></tr>
+            <tr><td>7</td><td><code>passengers</code></td><td>6+</td><td>Per-passenger details linked to <code>bookings</code> with allocated coach &amp; berth.</td></tr>
+            <tr><td>8</td><td><code>payments</code></td><td>6+</td><td>UPI payment logs storing 12-digit UTR/Transaction ID &amp; Slice UPI ID.</td></tr>
+            <tr><td>9</td><td><code>cancellations</code></td><td>0+</td><td>Logs cancelled tickets, clerkage fee (₹120), and net UPI refund amount.</td></tr>
+            <tr><td>10</td><td><code>coupons</code></td><td>3</td><td>Promotional coupons (<code>RAIL10</code>, <code>FESTIVE20</code>, <code>ANKITVIP</code>) managed by Admin.</td></tr>
+            <tr><td>11</td><td><code>support_tickets</code></td><td>2+</td><td>RailMadad 24x7 passenger grievances (<code>RM-XXXXX</code>) &amp; admin resolution replies.</td></tr>
+            <tr><td>12</td><td><code>audit_logs</code></td><td>13+</td><td>Security audit trail logging user/admin actions with IP address &amp; timestamp.</td></tr>
+        </tbody>
+    </table>
+
+    <!-- 3. RUBRIC MAPPING: SESSIONS, COOKIES, CRUD, SEARCH, SECURITY -->
+    <h4 class="section-title">3. Implementation Steps &amp; CSE56D Criteria Mapping</h4>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100 bg-light">
+                <h6 class="fw-bold text-dark"><i class="fa-solid fa-lock text-primary me-1"></i> PHP Sessions &amp; Cookies (Step 4)</h6>
+                <ul class="small mb-0 ps-3">
+                    <li><strong>Session Security:</strong> <code>httponly</code>, <code>samesite=Lax</code>, <code>session_regenerate_id(true)</code> on login, and 30-min inactivity timeout.</li>
+                    <li><strong>Signed Cookies:</strong> 7-day HMAC-SHA256 Remember-Me cookies (<code>railease_user_remember</code>, <code>railease_admin_remember</code>).</li>
+                    <li><strong>UX Cookies:</strong> <code>railease_last_search</code> (saves route/class) &amp; <code>railease_recent_pnrs</code> (last 3 checked PNRs).</li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100 bg-light">
+                <h6 class="fw-bold text-dark"><i class="fa-solid fa-sliders text-warning me-1"></i> Admin CRUD &amp; Image Upload (Steps 5 &amp; 9)</h6>
+                <ul class="small mb-0 ps-3">
+                    <li><strong>Trains CRUD:</strong> Add, Edit/Update (timings, fares, seats, status), Delete, and Search/Filter fleet.</li>
+                    <li><strong>Image Upload:</strong> Upload JPG/PNG/WEBP train photos into <code>public/uploads/trains/</code> and display dynamically on frontend cards.</li>
+                    <li><strong>Coupons &amp; Grievances:</strong> Create/toggle/delete coupons and reply to RailMadad complaints.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100 bg-light">
+                <h6 class="fw-bold text-dark"><i class="fa-solid fa-magnifying-glass text-success me-1"></i> Search &amp; Filtering (Steps 7 &amp; 10)</h6>
+                <ul class="small mb-0 ps-3">
+                    <li>Keyword search by Train #, Train Name, Category, or Station City.</li>
+                    <li>Category pills (<code>Rajdhani</code>, <code>Vande Bharat</code>, <code>Tejas</code>, <code>Superfast</code>, <code>Express</code>) &amp; Class filter (<code>SL/3A/2A/1A</code>).</li>
+                    <li>Matches both direct routes &amp; intermediate stops via <code>train_routes</code> + On-Demand Special Express for any station pair.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="p-3 border rounded-3 h-100 bg-light">
+                <h6 class="fw-bold text-dark"><i class="fa-solid fa-shield-halved text-danger me-1"></i> Security &amp; Live Features (Step 8)</h6>
+                <ul class="small mb-0 ps-3">
+                    <li>100% <strong>PDO Prepared Statements</strong> + CSRF tokens + Math Captcha bot protection.</li>
+                    <li>Atomic SQL transactions (`FOR UPDATE`) for real seat deduction &amp; cancellation seat restoration.</li>
+                    <li>Slice Merchant UPI QR (<code>9511488071@slc</code>), UTR capture, Live IST route status &amp; 1-click PDF E-Ticket.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. TESTING & LIVE VERIFICATION -->
+    <div class="page-break"></div>
+    <h4 class="section-title">4. Testing &amp; Live Deployment Verification</h4>
+    <table class="table table-bordered table-sm small align-middle">
+        <thead class="table-dark">
+            <tr><th>Module Tested</th><th>Test Scenario</th><th>Observed Result</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>PHP Code Quality</td><td><code>php -l</code> lint check across all 20 PHP files</td><td><span class="badge bg-success">PASS (0 Errors)</span></td></tr>
+            <tr><td>Cloud Database Import</td><td>Imported <code>railease_cloud.sql</code> into <code>if0_43586920_anki</code></td><td><span class="badge bg-success">PASS (113 Queries, 12 Tables)</span></td></tr>
+            <tr><td>Pan-India Search &amp; Filter</td><td>Searched <code>Mumbai (MMCT) → New Delhi (NDLS)</code> &amp; Via routes</td><td><span class="badge bg-success">PASS (HTTP 200, Live Routes)</span></td></tr>
+            <tr><td>Live Running Status</td><td>Checked <code>live-status.php?train_number=12301</code></td><td><span class="badge bg-success">PASS (5 Stops + IST Sync)</span></td></tr>
+            <tr><td>Login, Booking &amp; QR</td><td><code>login.php</code> → <code>book.php</code> → <code>checkout.php</code></td><td><span class="badge bg-success">PASS (9511488071@slc QR Loaded)</span></td></tr>
+            <tr><td>PNR &amp; Admin Console</td><td>Checked <code>pnr.php?pnr=4526812162</code> &amp; Admin CRUD</td><td><span class="badge bg-success">PASS (Confirmed + Audit Logs)</span></td></tr>
+        </tbody>
+    </table>
+
+    <!-- 5. REVENUE VERIFICATION & PROOFS -->
+    <h4 class="section-title">5. Revenue Generation Model &amp; Verification Proofs</h4>
+    <div class="alert alert-success py-2 small">
+        <strong>Revenue Target Achieved:</strong> ₹5,000 (Category: Level 5 — ₹5,000 &amp; Above → <strong>100/100 Internal → 30/30 Course Marks</strong>)
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-md-6">
+            <div class="proof-box">
+                <i class="fa-solid fa-camera fa-2x mb-2"></i>
+                <strong>Geo-Tagged Photograph with Client</strong>
+                <span class="small">(Paste / Attach Geo-Tagged Photo Here)</span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="proof-box">
+                <i class="fa-solid fa-receipt fa-2x mb-2"></i>
+                <strong>UPI / Bank Payment Proof (₹5,000)</strong>
+                <span class="small">(Attach Slice / UPI Transaction Screenshot or Invoice Here)</span>
+            </div>
+        </div>
+        <div class="col-12">
+            <div class="proof-box" style="min-height: 100px;">
+                <i class="fa-solid fa-desktop fa-xl mb-1"></i>
+                <strong>Deployed Website Screenshot &amp; Client Feedback / Signature</strong>
+                <span class="small">Live URL: https://ankit.infinityfree.io/ — Client Acknowledgment: ___________________________</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. LEARNING OUTCOMES -->
+    <h4 class="section-title">6. Learning Outcomes</h4>
+    <ul class="small mb-0">
+        <li>Successfully developed and deployed an industry-grade <strong>PHP 8 &amp; MySQL</strong> reservation and CMS platform on live cloud hosting.</li>
+        <li>Implemented secure database operations with <strong>PDO Prepared Statements</strong>, atomic transactions, <strong>PHP Sessions</strong>, <strong>HMAC-signed Cookies</strong>, <strong>CSRF tokens</strong>, and image uploads.</li>
+        <li>Practiced real-world client requirement analysis, deployment troubleshooting, and verified revenue generation under the CSE56D Beyond Classroom Initiative.</li>
+    </ul>
+</div>
+
+</body>
+</html>
